@@ -557,12 +557,11 @@ button:focus {
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background-image: url("./assets/hero-bg-blur.webp");
+  background-image: url("./assets/hero-bg-gray.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   opacity: var(--hero-bg-opacity);
-  filter: grayscale(1) contrast(1.05);
 }
 
 .home-section::after {
@@ -750,40 +749,11 @@ button:focus {
 
 /* Outline that follows the cut-out's alpha (stacked drop-shadows). */
 .hero-photo {
+  /* White outline and bottom fade are baked into hero-portrait-outline.webp:
+     the old 9 stacked drop-shadows were very slow in every browser. */
   width: 100%;
   height: auto;
   display: block;
-  --hero-stroke-width: 2px;
-  --hero-stroke-color: #ffffff;
-  filter: drop-shadow(var(--hero-stroke-width) 0 0 var(--hero-stroke-color))
-    drop-shadow(calc(var(--hero-stroke-width) * -1) 0 0 var(--hero-stroke-color))
-    drop-shadow(0 var(--hero-stroke-width) 0 var(--hero-stroke-color))
-    drop-shadow(0 calc(var(--hero-stroke-width) * -1) 0 var(--hero-stroke-color))
-    drop-shadow(
-      calc(var(--hero-stroke-width) * 0.7) calc(var(--hero-stroke-width) * 0.7) 0
-        var(--hero-stroke-color)
-    )
-    drop-shadow(
-      calc(var(--hero-stroke-width) * -0.7) calc(var(--hero-stroke-width) * 0.7)
-        0 var(--hero-stroke-color)
-    )
-    drop-shadow(
-      calc(var(--hero-stroke-width) * 0.7) calc(var(--hero-stroke-width) * -0.7)
-        0 var(--hero-stroke-color)
-    )
-    drop-shadow(
-      calc(var(--hero-stroke-width) * -0.7) calc(var(--hero-stroke-width) * -0.7)
-        0 var(--hero-stroke-color)
-    )
-    drop-shadow(0 18px 24px rgba(0, 0, 0, 0.28));
-  /* Fade out the bottom crop edge. */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 86%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
 }
 
 /* In dark mode the outline is what separates the black suit from the dark
@@ -1400,7 +1370,7 @@ p {
 
 /* ---------- Hero media + 3D hacking-tools scene ---------- */
 /* Own GPU layer so the outline isn't redrawn on every tilt. */
-.home-hero-media > div:not(.hero-3d),
+.home-hero-media > div,
 .hero-swap-photo,
 .hero-swap-avatar {
   will-change: transform;
@@ -1410,35 +1380,6 @@ p {
 .home-hero-media {
   position: relative;
   isolation: isolate;
-}
-
-.hero-3d {
-  position: absolute;
-  inset: -20% -24% -32% -24%;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0;
-  transform: scale(0.96);
-  transition:
-    opacity 1.2s ease,
-    transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.hero-3d.is-ready {
-  opacity: 1;
-  transform: none;
-}
-
-.hero-3d canvas {
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
-}
-
-@media (max-width: 991px) {
-  .hero-3d {
-    inset: -10% -6% -6% -6%;
-  }
 }
 
 /* Scroll cue under the hero */
@@ -1869,13 +1810,10 @@ p {
 }
 
 @keyframes clock-pulse {
+  /* opacity only: the GPU handles it, no repaint every frame */
   0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(198, 255, 61, 0.6);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(198, 255, 61, 0);
-  }
+  100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 
 .footer-made {
@@ -1929,10 +1867,6 @@ p {
   object-fit: contain;
   object-position: bottom;
   pointer-events: none;
-  filter: drop-shadow(0 0 18px rgba(198, 255, 61, 0.35))
-    drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35));
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
 }
 
 /* Transitions (not keyframes) so hovering in/out mid-way reverses smoothly. */
@@ -2627,4 +2561,153 @@ p {
 html[lang="km"] .project-ps-label,
 html[lang="km"] .project-stack dt {
   letter-spacing: 0;
+}
+
+/* ---------- Light hero (replaces the three.js scene) ---------- */
+/* Static dot grid, kbachdigital-style. Painted once, never animated. */
+.home-section .home-hero::before {
+  content: "";
+  position: absolute;
+  inset: -8.5rem -50vw -5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(var(--text-rgb, 245, 245, 240), 0.14) 1.2px, transparent 1.6px) 0 0 / 28px 28px;
+}
+:root:not([data-theme="dark"]) .home-section .home-hero::before {
+  background: radial-gradient(circle, rgba(10, 10, 10, 0.12) 1.2px, transparent 1.6px) 0 0 / 28px 28px;
+}
+.home-hero { position: relative; z-index: 0; }
+
+.hero-net {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+}
+
+/* ---------- Hero name effects (kbachdigital-style, transform only) ---------- */
+.hero-name-fx {
+  position: relative;
+  display: inline;
+  cursor: pointer;
+}
+.hn-w { display: inline-block; white-space: nowrap; }
+.hn-c {
+  display: inline-block;
+  position: relative;
+  transition: color 0.15s ease;
+}
+.hn-b,
+.hn-g { display: inline-block; }
+
+/* boot: each letter jitters into place (steps = cheap, no in-between frames) */
+.hn-b { animation: hn-boot 0.6s steps(8, end) calc(var(--i) * 0.04s + 0.1s) backwards; }
+@keyframes hn-boot {
+  0% { opacity: 0; transform: translate(-22px, -16px); }
+  25% { opacity: 1; transform: translate(14px, 6px); }
+  50% { opacity: 0.2; transform: translate(-8px, 0); }
+  75% { opacity: 1; transform: translate(4px, -2px); }
+}
+
+/* glitch: a quick jerk every 6s, odd letters slightly out of sync */
+.hn-g { animation: hn-glitch 6s steps(1) 2.5s infinite; }
+.hn-g.odd { animation-delay: 2.56s; }
+@keyframes hn-glitch {
+  0%, 100% { transform: none; }
+  91% { transform: translate(-5px, 0); }
+  93% { transform: translate(5px, -2px); }
+  95% { transform: translate(-3px, 1px); }
+  97% { transform: none; }
+}
+.hero-name-fx.is-paused .hn-g { animation-play-state: paused; }
+
+/* decode: glyph drawn on top so the word width never jumps */
+.hn-c.dec .hn-g { color: transparent; }
+.hn-c.dec::after {
+  content: attr(data-g);
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--text);
+  opacity: 0.85;
+}
+
+/* letters near the cursor light up */
+.hn-c.hot { color: var(--text); }
+:root[data-theme="dark"] .hn-c.hot { color: #ecffc2; }
+
+/* repeating light sweep over the name */
+.hn-beam {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.hn-beam::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 22%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  animation: hn-beam 3.6s cubic-bezier(0.6, 0, 0.4, 1) 1.4s infinite both;
+}
+@keyframes hn-beam {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  55%, 100% { transform: translateX(520%) skewX(-20deg); }
+}
+.hero-name-fx.is-paused .hn-beam::after { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hn-b, .hn-g, .hn-beam::after { animation: none; }
+}
+
+/* ---------- Floating cyber icons around the hero photo ---------- */
+.hero-icons {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.hero-icon {
+  position: absolute;
+  display: block;
+  user-select: none;
+  /* transform-only animation: moved by the GPU, no repaint */
+  animation: hero-icon-float 8s ease-in-out infinite alternate;
+  backface-visibility: hidden;
+}
+.hero-icons.is-paused .hero-icon {
+  animation-play-state: paused;
+}
+@keyframes hero-icon-float {
+  0% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+  50% { transform: translate3d(6px, -14px, 0) rotate(3deg); }
+  100% { transform: translate3d(-4px, 8px, 0) rotate(-2deg); }
+}
+/* Fade in once after the page loads */
+.hero-icons {
+  animation: hero-icons-in 0.8s 0.6s ease-out both;
+}
+@keyframes hero-icons-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 991px) {
+  .hero-icon { transform-origin: center; scale: 0.8; }
+}
+@media (max-width: 576px) {
+  .hero-icon-sm-hide { display: none; }
+  .hero-icon { scale: 0.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-icon,
+  .hero-icons { animation: none; }
 }

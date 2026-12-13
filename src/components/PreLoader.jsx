@@ -1,8 +1,18 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 
 function PreLoader(props) {
   const { t } = useLanguage();
+  // Remove it from the page once the fade-out ends. Hidden spinners keep
+  // animating forever otherwise, which slows Chrome down.
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    if (props.load) return undefined;
+    const id = setTimeout(() => setGone(true), 900);
+    return () => clearTimeout(id);
+  }, [props.load]);
+  if (gone) return null;
+
   return (
     <div id={props.load ? "preloader" : "preloader-none"}>
       <div className="preloader-content">

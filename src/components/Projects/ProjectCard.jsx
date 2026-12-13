@@ -4,6 +4,7 @@ import Button from "react-bootstrap/Button";
 import { CgWebsite } from "react-icons/cg";
 import { BsGithub } from "react-icons/bs";
 import Tilt from "react-parallax-tilt";
+import { isLitePerf } from "../../perf";
 import { useLanguage } from "../../context/LanguageContext";
 
 // Work out a "type" tag from the links a project has.
@@ -26,13 +27,13 @@ const ProjectCard = (props) => {
   return (
     <Tilt
       className="project-tilt"
-      tiltEnable={canHover}
+      tiltEnable={canHover && !isLitePerf()}
       tiltMaxAngleX={7}
       tiltMaxAngleY={7}
       perspective={1100}
       scale={1.02}
       transitionSpeed={900}
-      glareEnable={canHover}
+      glareEnable={false}
       glareMaxOpacity={0.18}
       glareColor="#ffffff"
       glarePosition="all"

@@ -27,6 +27,10 @@ export function isLitePerf() {
   const q = new URLSearchParams(window.location.search).get("perf");
   if (q === "full") return (cached = false);
   if (q === "lite") return (cached = true);
+  const lowEnd =
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+    (navigator.deviceMemory && navigator.deviceMemory <= 4);
+  if (lowEnd) return (cached = true);
   const gpu = readGpu();
   cached = gpu === "none" || WEAK_GPU.test(gpu);
   return cached;

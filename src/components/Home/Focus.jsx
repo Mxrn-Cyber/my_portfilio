@@ -28,7 +28,6 @@ const Focus = () => {
 
   return (
     <section className="focus-section" id="focus">
-      <MarqueeRow words={words} />
       <Container>
         <Reveal>
           <SectionLabel>{t("focus.label")}</SectionLabel>
