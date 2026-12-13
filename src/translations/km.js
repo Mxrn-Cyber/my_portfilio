@@ -72,6 +72,16 @@ const km = {
     findMeOn: "ស្វែងរកខ្ញុំនៅ",
     connectText: "សូមកុំស្ទាក់ស្ទើរក្នុងការទាក់ទង និង",
     connectHighlight: "ភ្ជាប់ទំនាក់ទំនងជាមួយខ្ញុំ។",
+    readMore: "អានបន្ថែម",
+    groups: {
+      languages: "ភាសាកម្មវិធី",
+      frontend: "Frontend",
+      backend: "Backend",
+      databases: "មូលដ្ឋានទិន្នន័យ",
+      tools: "ឧបករណ៍",
+      interests: "ចំណាប់អារម្មណ៍",
+    },
+    interests: ["UI/UX", "សន្តិសុខអ៊ីនធឺណិត", "Pen testing", "SOC", "AI"],
   },
   focus: {
     label: "ជំនាញផ្តោត",

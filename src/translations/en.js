@@ -78,6 +78,16 @@ const en = {
     findMeOn: "Find me on",
     connectText: "Please don't hesitate to reach out to me and",
     connectHighlight: "connect.",
+    readMore: "Read more",
+    groups: {
+      languages: "Languages",
+      frontend: "Frontend",
+      backend: "Backend",
+      databases: "Databases",
+      tools: "Tools",
+      interests: "Interests",
+    },
+    interests: ["UI/UX", "Cybersecurity", "Pen testing", "SOC", "AI"],
   },
   focus: {
     label: "Focus",
