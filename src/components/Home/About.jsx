@@ -26,8 +26,8 @@ const SOCIALS = [
   { href: "https://github.com/Mxrn-Cyber", label: "Mxrn-Cyber", icon: <AiFillGithub /> },
   { href: "https://x.com/cybermorn", label: "@cybermorn", icon: <AiOutlineTwitter /> },
   { href: "https://www.linkedin.com/in/lao-thomorn-347a4b28b/", label: "Lao Thomorn", icon: <FaLinkedinIn /> },
-  { href: "https://www.facebook.com/morn.scripter/", label: "morn.scripter", icon: <SiFacebook /> },
-  { href: "https://www.tiktok.com/@cybermorn?_t=8pGtG1tzu12&_r=1", label: "@cybermorn", icon: <FaTiktok /> },
+  { href: "https://www.facebook.com/profile.php?id=100072797559845", label: "Lao Thomorn", icon: <SiFacebook /> },
+  { href: "https://www.tiktok.com/@cybermxrn", label: "@cybermxrn", icon: <FaTiktok /> },
   { href: "https://www.figma.com/@CyberMorn", label: "@CyberMorn", icon: <FaFigma /> },
 ];
 

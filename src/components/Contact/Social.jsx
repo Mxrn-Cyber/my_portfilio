@@ -53,7 +53,7 @@ const Social = () => {
             </li>
             <li className="contact-icons">
               <a
-                href="https://www.facebook.com/morn.scripter"
+                href="https://www.facebook.com/profile.php?id=100072797559845"
                 target="_blank"
                 rel="noreferrer"
                 className="icon-color contact-social-icons"
@@ -63,7 +63,7 @@ const Social = () => {
             </li>
             <li className="contact-icons">
               <a
-                href="https://www.tiktok.com/@cybermorn?_t=8pGtG1tzu12&_r=1"
+                href="https://www.tiktok.com/@cybermxrn"
                 target="_blank"
                 rel="noreferrer"
                 className="icon-color contact-social-icons"

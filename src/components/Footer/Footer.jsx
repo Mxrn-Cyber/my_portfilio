@@ -99,7 +99,7 @@ const Footer = () => {
             </li>
             <li className="social-icons">
               <a
-                href="https://www.facebook.com/morn.scripter"
+                href="https://www.facebook.com/profile.php?id=100072797559845"
                 className="footer-icon-link"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -110,7 +110,7 @@ const Footer = () => {
             </li>
             <li className="social-icons">
               <a
-                href="https://www.tiktok.com/@cybermorn?_t=8pGtG1tzu12&_r=1"
+                href="https://www.tiktok.com/@cybermxrn"
                 className="footer-icon-link"
                 target="_blank"
                 rel="noopener noreferrer"
