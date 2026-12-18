@@ -1,7 +1,6 @@
 import React from "react";
 import { Container } from "react-bootstrap";
 
-import Particle from "../components/Particle";
 import Techstack from "../components/Skillset/Techstack";
 import Toolstack from "../components/Skillset/Toolstack";
 import Github from "../components/Skillset/Github";
@@ -16,7 +15,6 @@ const Skillset = () => {
   return (
     <Container fluid className="about-section">
       <Seo route="skillset" />
-      <Particle />
       <Container>
         <h1 className="project-heading">
           {heading1.a} <strong className="yellow">{heading1.highlight} </strong>

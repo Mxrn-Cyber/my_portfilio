@@ -1,7 +1,6 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import Particle from "../components/Particle";
 import About from "../components/Home/About";
 import Type from "../components/Home/Type";
 import HeroNet from "../components/Home/HeroNet";
@@ -21,7 +20,6 @@ const Home = () => {
     <section>
       <Seo route="home" />
       <Container fluid className="home-section">
-        <Particle />
         <HeroNet />
         <Container className="home-hero">
           <Row className="align-items-center home-hero-row">

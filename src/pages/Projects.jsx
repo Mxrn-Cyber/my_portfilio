@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import ProjectCard from "../components/Projects/ProjectCard";
-import Particle from "../components/Particle";
 import { projectList, categories } from "../data/projects";
 import { useLanguage } from "../context/LanguageContext";
 import Seo from "../seo/Seo";
@@ -23,7 +22,6 @@ const Projects = () => {
   return (
     <Container fluid className="project-section">
       <Seo route="project" />
-      <Particle />
       <Container>
         <SectionLabel arrow="↓">{t("projects.label")}</SectionLabel>
         <h1 className="project-heading">

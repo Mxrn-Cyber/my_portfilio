@@ -4,17 +4,15 @@
   "private": true,
   "dependencies": {
     "bootstrap": "^5.2.3",
-    "pdfjs-dist": "2.16.105",
-    "react": "^18.2.0",
-    "react-bootstrap": "^2.7.0",
-    "react-dom": "^18.2.0",
-    "react-github-calendar": "^3.4.0",
-    "react-helmet-async": "^2.0.5",
+    "react": "^19.3.1",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^19.3.1",
+    "react-github-calendar": "^5.0.12",
     "react-icons": "^5.7.0",
-    "react-parallax-tilt": "^1.7.90",
-    "react-pdf": "^6.2.2",
-    "react-router-dom": "^6.7.0",
-    "typewriter-effect": "^2.19.0"
+    "react-parallax-tilt": "^1.7.365",
+    "react-pdf": "^11.1.0",
+    "react-router-dom": "^7.18.8",
+    "typewriter-effect": "^2.22.0"
   },
   "scripts": {
     "dev": "vite",

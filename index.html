@@ -130,7 +130,7 @@
     </style>
 
     <!-- Google Search Console ownership verification. Deliberately NOT
-         managed by react-helmet-async or scripts/prerender.js, so it is
+         managed by src/seo/Seo.jsx or scripts/prerender.js, so it is
          copied verbatim into every route's static HTML and is never
          replaced or removed once React mounts. -->
     <meta
@@ -140,7 +140,9 @@
 
     <!-- Primary meta. scripts/prerender.js overwrites the title, description,
          keywords and canonical per route at build time; these are the
-         home-page defaults and the fallback for any route it doesn't cover. -->
+         home-page defaults and the fallback for any route it doesn't cover.
+         Tags marked data-rh are for crawlers without JavaScript: src/index.jsx
+         removes them on start and src/seo/Seo.jsx renders the live ones. -->
     <title data-rh="true">
       Lao Thomorn — Full-Stack Web Developer in Siem Reap, Cambodia
     </title>

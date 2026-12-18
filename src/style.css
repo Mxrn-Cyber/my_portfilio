@@ -511,32 +511,90 @@ button:focus {
   }
 }
 
-/* Decorative full-screen particle canvas — must never catch clicks. */
-#tsparticles {
-  position: fixed !important;
+/* ---------- Code backdrop behind the whole site (CodeBackdrop.jsx) ---------- */
+/* One fixed layer of faint code. Everything else sits above it in
+   .app-content, and the page sections are see-through so it shows. */
+.code-backdrop {
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none !important;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  contain: strict;
+  color: var(--text);
+  font-family: Menlo, Consolas, "Courier New", monospace;
+  opacity: 0.52;
 }
 
-.star-field {
-  --star: rgba(255, 255, 255, 0.55);
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, var(--star) 50%, transparent 51%),
-    radial-gradient(1px 1px at 37% 72%, var(--star) 50%, transparent 51%),
-    radial-gradient(1px 1px at 58% 34%, var(--star) 50%, transparent 51%),
-    radial-gradient(1px 1px at 81% 61%, var(--star) 50%, transparent 51%),
-    radial-gradient(1px 1px at 24% 88%, var(--star) 50%, transparent 51%),
-    radial-gradient(1px 1px at 69% 9%, var(--star) 50%, transparent 51%),
-    radial-gradient(1px 1px at 93% 27%, var(--star) 50%, transparent 51%),
-    radial-gradient(1px 1px at 47% 52%, var(--star) 50%, transparent 51%);
-  background-size: 420px 420px;
-  opacity: 0.6;
+:root:not([data-theme="dark"]) .code-backdrop {
+  opacity: 0.4;
 }
 
-:root:not([data-theme="dark"]) .star-field {
-  display: none;
+.app-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* The page colour now comes from <body> (sections are see-through), so it
+   has to win over Bootstrap's white body background, which loads later. */
+html body {
+  background-color: var(--bg);
+  background-image: none;
+}
+
+.code-backdrop pre {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  white-space: pre;
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+.code-backdrop .code-a { left: 1.5%; top: 104px; font-size: 12px; line-height: 1.6; opacity: 0.44; }
+.code-backdrop .code-pids { left: 24%; top: 92px; font-size: 13px; line-height: 1.5; opacity: 0.4; }
+.code-backdrop .code-table { right: 1.5%; top: 92px; padding: 12px 16px; border: 1px solid; font-size: 12px; line-height: 1.6; opacity: 0.42; }
+.code-backdrop .code-b { left: 30%; top: 150px; font-size: 19px; line-height: 1.55; opacity: 0.2; }
+.code-backdrop .code-c { right: 4%; top: 48%; font-size: 13px; line-height: 1.6; opacity: 0.3; }
+.code-backdrop .code-term { left: 39%; bottom: 14px; font-size: 12px; line-height: 1.6; color: var(--accent); opacity: 0.5; }
+.code-backdrop .code-mirror { left: 2%; bottom: 14px; font-size: 13px; line-height: 1.5; opacity: 0.32; transform: scaleX(-1); }
+
+.code-frame {
+  position: absolute;
+  border: 1px solid;
+  opacity: 0.1;
+}
+.code-frame-a { left: 8%; top: 96px; width: 30%; height: 250px; }
+.code-frame-b { left: 40%; top: 52%; width: 24%; height: 190px; }
+
+/* Darker towards the edges, like a lit screen in a dark room. */
+.code-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 85% 85% at 50% 50%,
+    transparent 58%,
+    rgba(var(--bg-rgb), 0.65)
+  );
+}
+
+@media (max-width: 768px) {
+  .code-backdrop { opacity: 0.45; }
+  :root:not([data-theme="dark"]) .code-backdrop { opacity: 0.3; }
+  .code-backdrop .code-b,
+  .code-backdrop .code-c,
+  .code-backdrop .code-table,
+  .code-backdrop .code-pids,
+  .code-frame { display: none; }
+  .code-backdrop .code-a { font-size: 11px; }
+  .code-backdrop .code-term { left: auto; right: 3%; font-size: 10px; }
+  .code-backdrop .code-mirror { font-size: 10px; bottom: 96px; }
 }
 
 .home-section {
@@ -544,24 +602,8 @@ button:focus {
   z-index: 0;
   width: 100%;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 12% 10%, var(--accent-soft), transparent 45%),
-    var(--bg);
+  background: radial-gradient(circle at 12% 10%, var(--accent-soft), transparent 45%);
   padding: 8.5rem 1rem 5rem 1rem;
-  --hero-bg-opacity: 0.6;
-}
-
-.home-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background-image: url("./assets/hero-bg-gray.webp");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: var(--hero-bg-opacity);
 }
 
 .home-section::after {
@@ -570,12 +612,13 @@ button:focus {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  /* Calms the code behind the text; lets it show on the photo side. */
   background: linear-gradient(
     100deg,
-    rgba(var(--bg-rgb), 1) 0%,
-    rgba(var(--bg-rgb), 0.88) 38%,
-    rgba(var(--bg-rgb), 0.55) 68%,
-    rgba(var(--bg-rgb), 0.35) 100%
+    rgba(var(--bg-rgb), 0.86) 0%,
+    rgba(var(--bg-rgb), 0.74) 38%,
+    rgba(var(--bg-rgb), 0.3) 68%,
+    rgba(var(--bg-rgb), 0.1) 100%
   );
 }
 
@@ -585,9 +628,9 @@ button:focus {
   .home-section::after {
     background: linear-gradient(
       180deg,
-      rgba(var(--bg-rgb), 1) 0%,
-      rgba(var(--bg-rgb), 0.86) 45%,
-      rgba(var(--bg-rgb), 0.7) 100%
+      rgba(var(--bg-rgb), 0.88) 0%,
+      rgba(var(--bg-rgb), 0.78) 45%,
+      rgba(var(--bg-rgb), 0.5) 100%
     );
   }
 }
@@ -774,6 +817,7 @@ button:focus {
 .home-about-section {
   text-align: left;
   background: var(--bg-soft);
+  background: color-mix(in srgb, var(--bg-soft) 88%, transparent);
   padding: 5rem 0 !important;
 }
 
@@ -963,7 +1007,7 @@ button:focus {
 .about-section {
   position: relative !important;
   padding: 7.5rem 0 2.5rem 0 !important;
-  background: var(--bg) !important;
+  background: transparent !important;
   color: var(--text) !important;
 }
 
@@ -1077,7 +1121,7 @@ button:focus {
   position: relative !important;
   padding-top: 7.5rem !important;
   padding-bottom: 2.5rem !important;
-  background: var(--bg) !important;
+  background: transparent !important;
 }
 
 @media (max-width: 768px) {
@@ -1230,7 +1274,7 @@ button:focus {
   position: relative !important;
   padding-top: 7.5rem !important;
   padding-bottom: 2.5rem !important;
-  background: var(--bg) !important;
+  background: transparent !important;
   color: var(--text) !important;
 }
 
@@ -1255,7 +1299,7 @@ button:focus {
   position: relative !important;
   padding-top: 7.5rem !important;
   padding-bottom: 2.5rem !important;
-  background: var(--bg) !important;
+  background: transparent !important;
   color: var(--text) !important;
 }
 
@@ -1476,7 +1520,7 @@ p {
 .focus-section {
   position: relative;
   padding: 5rem 0 3rem;
-  background: var(--bg);
+  background: transparent;
   overflow: hidden;
 }
 
@@ -1846,17 +1890,31 @@ p {
   }
 }
 
-/* ---------- Hero photo <-> hacker avatar swap ---------- */
+/* ---------- Hero photo <-> hacker avatar: liquid lens ---------- */
+/* A soft blob follows the cursor and shows the avatar inside it; click, tap
+   or Enter grows it over the whole portrait. HeroSwap.jsx writes the blob
+   outline as a clip-path, so this is plain 2D: no WebGL and no filters. */
 .hero-swap {
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
 }
 
 .hero-swap:focus-visible {
   outline: 2px dashed var(--accent);
   outline-offset: 8px;
   border-radius: 24px;
+}
+
+/* Everything the lens reveals. Hidden until the script gives it a shape. */
+.hero-swap-reveal {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(50%);
 }
 
 .hero-swap-avatar {
@@ -1866,82 +1924,13 @@ p {
   height: 100%;
   object-fit: contain;
   object-position: bottom;
-  pointer-events: none;
 }
 
-/* Transitions (not keyframes) so hovering in/out mid-way reverses smoothly. */
-.hero-swap-photo,
-.hero-swap-avatar,
-.hero-swap-scan,
-.hero-swap::after {
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform, clip-path;
-}
-
-.hero-swap-photo {
-  transform-origin: 50% 40%;
-}
-
-.hero-swap-avatar {
-  opacity: 0;
-  transform: scale(1.06);
-  transform-origin: 50% 40%;
-  clip-path: circle(0% at 50% 42%);
-}
-
-.hero-swap.is-hacker .hero-swap-photo {
-  opacity: 0;
-  transform: scale(0.96);
-}
-
-.hero-swap.is-hacker .hero-swap-avatar {
-  opacity: 1;
-  transform: none;
-  clip-path: circle(80% at 50% 42%);
-}
-
-/* A soft lime ring that rides the edge of the reveal */
-.hero-swap::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 42%;
-  width: 120%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 2px solid rgba(198, 255, 61, 0.7);
-  box-shadow:
-    0 0 40px rgba(198, 255, 61, 0.35),
-    inset 0 0 40px rgba(198, 255, 61, 0.2);
-  transform: translate(-50%, -50%) scale(0);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.hero-swap.is-hacker::after {
-  transform: translate(-50%, -50%) scale(1.15);
-  opacity: 0;
-  transition:
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.9s ease-in;
-  animation: ring-flash 0.9s ease-out;
-}
-
-@keyframes ring-flash {
-  0% { opacity: 0; }
-  25% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-/* Faint scanlines that settle over the avatar */
+/* Faint scanlines over the avatar */
 .hero-swap-scan {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  opacity: 0;
+  opacity: 0.3;
   background: repeating-linear-gradient(
     to bottom,
     rgba(198, 255, 61, 0.14) 0 2px,
@@ -1951,9 +1940,36 @@ p {
   mask-image: radial-gradient(ellipse at 50% 45%, #000 40%, transparent 72%);
 }
 
-.hero-swap.is-hacker .hero-swap-scan {
-  opacity: 0.3;
-  transition-delay: 0.15s;
+/* Glowing edge of the lens: three strokes of the same outline, widest and
+   faintest first, which reads as a glow without a blur filter. */
+.hero-swap-rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hero-swap-rim path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linejoin: round;
+}
+
+.hero-swap-rim .rim-glow {
+  stroke-width: 16;
+  stroke-opacity: 0.14;
+}
+
+.hero-swap-rim .rim-halo {
+  stroke-width: 7;
+  stroke-opacity: 0.3;
+}
+
+.hero-swap-rim .rim-line {
+  stroke-width: 2.5;
 }
 
 /* Little terminal chip under the portrait */
@@ -1977,21 +1993,41 @@ p {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.hero-swap ~ .hero-icons .hero-icon {
+  transition: opacity 0.4s ease;
+}
+
+.hero-swap.is-hacker ~ .hero-icons .hero-icon {
+  opacity: 0;
+}
+
 .hero-swap.is-hacker .hero-swap-status {
   transform: translateX(-50%) translateY(-3px);
   box-shadow: 0 0 0 4px rgba(198, 255, 61, 0.15), 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-swap .hero-swap-photo,
-  .hero-swap .hero-swap-avatar,
-  .hero-swap .hero-swap-scan,
-  .hero-swap::after {
-    animation: none !important;
-    transform: none !important;
-    clip-path: none !important;
-    transition: opacity 0.3s ease !important;
-  }
+/* Reduced motion (or a browser without clip-path: path()): the lens is off
+   and the two pictures simply cross-fade. */
+.hero-swap.is-static .hero-swap-photo,
+.hero-swap.is-static .hero-swap-reveal {
+  transition: opacity 0.45s ease;
+}
+
+.hero-swap.is-static .hero-swap-reveal {
+  clip-path: none;
+  opacity: 0;
+}
+
+.hero-swap.is-static.is-hacker .hero-swap-reveal {
+  opacity: 1;
+}
+
+.hero-swap.is-static.is-hacker .hero-swap-photo {
+  opacity: 0;
+}
+
+.hero-swap.is-static .hero-swap-rim {
+  display: none;
 }
 
 /* ==========================================================================
@@ -2425,9 +2461,6 @@ p {
   -webkit-backdrop-filter: none;
 }
 
-:root[data-perf="lite"] #tsparticles {
-  display: none !important;
-}
 
 /* ---------- Projects: filters, problem/solution, tech stack ---------- */
 .project-filters {
@@ -2564,18 +2597,6 @@ html[lang="km"] .project-stack dt {
 }
 
 /* ---------- Light hero (replaces the three.js scene) ---------- */
-/* Static dot grid, kbachdigital-style. Painted once, never animated. */
-.home-section .home-hero::before {
-  content: "";
-  position: absolute;
-  inset: -8.5rem -50vw -5rem;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(var(--text-rgb, 245, 245, 240), 0.14) 1.2px, transparent 1.6px) 0 0 / 28px 28px;
-}
-:root:not([data-theme="dark"]) .home-section .home-hero::before {
-  background: radial-gradient(circle, rgba(10, 10, 10, 0.12) 1.2px, transparent 1.6px) 0 0 / 28px 28px;
-}
 .home-hero { position: relative; z-index: 0; }
 
 .hero-net {

@@ -106,6 +106,7 @@ const ProjectCard = (props) => {
               variant="primary"
               href={props.ghLink}
               target="_blank"
+              rel="noopener noreferrer"
               className="project-card-btn"
             >
               <BsGithub /> &nbsp; {t("projects.ghButton")}
@@ -116,6 +117,7 @@ const ProjectCard = (props) => {
               variant="primary"
               href={props.demoLink}
               target="_blank"
+              rel="noopener noreferrer"
               className="project-card-btn"
             >
               <CgWebsite /> &nbsp; {t("projects.demoButton")}

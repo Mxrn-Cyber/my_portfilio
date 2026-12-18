@@ -1,5 +1,5 @@
 import React from "react";
-import GitHubCalendar from "react-github-calendar";
+import { GitHubCalendar } from "react-github-calendar";
 import { Row } from "react-bootstrap";
 import { BsGithub } from "react-icons/bs";
 import { useLanguage } from "../../context/LanguageContext";
@@ -7,6 +7,12 @@ import { useTheme } from "../../context/ThemeContext";
 
 const GITHUB_USERNAME = "Mxrn-Cyber";
 const GITHUB_PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;
+
+// [empty day, busiest day] — the shades in between are worked out for us.
+const CALENDAR_THEME = {
+  light: ["#ebebeb", "#000000"],
+  dark: ["#26262a", "#8fb8ff"],
+};
 
 const Github = () => {
   const { t } = useLanguage();
@@ -30,7 +36,8 @@ const Github = () => {
           <GitHubCalendar
             username={GITHUB_USERNAME}
             blockMargin={5}
-            color={theme === "dark" ? "#8fb8ff" : "#000000"}
+            theme={CALENDAR_THEME}
+            colorScheme={theme === "dark" ? "dark" : "light"}
             fontSize={16}
           />
         </div>

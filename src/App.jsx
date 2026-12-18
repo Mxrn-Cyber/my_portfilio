@@ -18,6 +18,7 @@ import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
 import Preloader from "./components/PreLoader";
 import ScrollToTop from "./components/ScrollToTop";
+import CodeBackdrop from "./components/CodeBackdrop";
 import "./App.css";
 import "./style.css";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -55,8 +56,10 @@ function App() {
     <Router>
       <Preloader load={load} />
       <div className="App" id={load ? "no-scroll" : "scroll"}>
+        <CodeBackdrop />
         <Navbar />
         <ScrollToTop />
+        <div className="app-content">
         <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -68,6 +71,7 @@ function App() {
         </Routes>
         </Suspense>
         <Footer />
+        </div>
       </div>
     </Router>
   );
