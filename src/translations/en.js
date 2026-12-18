@@ -37,6 +37,11 @@ const en = {
     swapOn: "> access granted_",
     swapLabel: "Switch between my photo and my hacker avatar",
     scrollCue: "Scroll to explore",
+    stats: {
+      projects: "Projects built",
+      languages: "Bilingual work",
+      degree: "IT engineering degree",
+    },
   },
   about: {
     label: "Facts",

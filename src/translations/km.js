@@ -36,6 +36,11 @@ const km = {
     swapOn: "> access granted_",
     swapLabel: "ប្តូររវាងរូបថតខ្ញុំ និងរូប Avatar Hacker",
     scrollCue: "រំកិលចុះដើម្បីមើលបន្ថែម",
+    stats: {
+      projects: "គម្រោងដែលបានធ្វើ",
+      languages: "ការងារពីរភាសា",
+      degree: "បរិញ្ញាបត្រវិស្វកម្មព័ត៌មានវិទ្យា",
+    },
   },
   about: {
     label: "ព័ត៌មាន",

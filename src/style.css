@@ -2964,3 +2964,207 @@ html[lang="km"] .project-stack dt {
   .ab-boxes { columns: 1; }
   .ab-sq-edge { display: none; }
 }
+
+/* ==========================================================================
+   Hero v2 (from the "Home page v2" design): status pill, big name,
+   terminal role line, quick stats, and the photo in a framed window.
+   ========================================================================== */
+.hero-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem !important;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(var(--bg-rgb), 0.6);
+  font: 600 0.82rem Menlo, Consolas, "Kantumruy Pro", monospace;
+  color: var(--text-muted);
+}
+.hero-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.hero-status-sep { opacity: 0.5; }
+
+.home-hero-text .hero-name {
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.1rem !important;
+}
+html[lang="km"] .home-hero-text .hero-name {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.hero-role {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 2em;
+}
+@media (max-width: 991px) {
+  .hero-role { justify-content: center; }
+}
+.hero-role-prompt {
+  font: 700 1.2rem Menlo, Consolas, monospace;
+  color: var(--accent);
+}
+.hero-role .Typewriter__wrapper {
+  font-family: Menlo, Consolas, "Kantumruy Pro", monospace !important;
+  font-size: clamp(1rem, 1.8vw, 1.2rem) !important;
+  font-weight: 700 !important;
+}
+.hero-role .Typewriter__cursor {
+  font-size: clamp(1.1rem, 2vw, 1.35rem) !important;
+}
+
+.home-hero-text .hero-tagline {
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+.btn-hero { gap: 0.6rem; }
+.btn-hero-arrow { transition: transform 0.2s ease; }
+.btn-hero-primary:hover .btn-hero-arrow { transform: translate(2px, -2px); }
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem 2.25rem;
+  max-width: 560px;
+  margin: 2.25rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.hero-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.25rem;
+}
+.hero-stats dd {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text);
+}
+.hero-stats dt {
+  font: 600 0.75rem Menlo, Consolas, "Kantumruy Pro", monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+@media (max-width: 991px) {
+  .hero-stats { justify-content: center; margin-left: auto; margin-right: auto; }
+}
+
+/* Photo window */
+.hero-window-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.hero-window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse 72% 60% at 50% 66%, var(--accent-soft), transparent 72%),
+    var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.hero-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-window-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.hero-window-bar span:nth-child(3) { background: var(--accent); }
+.hero-window-bar em {
+  margin-left: 8px;
+  font: 500 0.75rem Menlo, Consolas, monospace;
+  font-style: normal;
+  color: var(--text-muted);
+}
+.hero-window .hero-photo-frame {
+  max-width: 90%;
+  margin: 1.75rem auto 0;
+}
+.hero-window .hero-photo-frame::before { display: none; }
+.hero-window .hero-swap-status { bottom: 14px; }
+
+.hero-window-corners {
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  overflow: visible;
+  pointer-events: none;
+}
+.hero-window-corners path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.hero-tag {
+  position: absolute;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font: 700 0.8rem Menlo, Consolas, monospace;
+  color: var(--text);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.hero-tag-a { left: -7%; top: 22%; transform: rotate(-6deg); }
+.hero-tag-b { right: -8%; top: 30%; transform: rotate(5deg); background: var(--lime); border-color: var(--lime); color: #0a0a0a; }
+.hero-tag-c { left: -4%; bottom: 30%; transform: rotate(4deg); }
+
+.hero-avatar-badge {
+  position: absolute;
+  z-index: 2;
+  right: -5%;
+  bottom: 16%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #14180c;
+  border: 2px solid var(--lime);
+  box-shadow: 0 0 0 6px var(--bg);
+  pointer-events: none;
+}
+
+@media (max-width: 575px) {
+  .hero-tag-a { left: 3%; }
+  .hero-tag-b { right: 3%; }
+  .hero-tag-c { left: 3%; }
+  .hero-avatar-badge { right: 3%; width: 72px; height: 72px; }
+  .hero-window { border-radius: 22px; }
+}
+@media (min-width: 992px) {
+  .home-hero-text { text-align: left; }
+}
