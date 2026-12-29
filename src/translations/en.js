@@ -143,6 +143,20 @@ const en = {
         solution:
           "A 3D typing game app with 28 lessons, 5 games and a speed test, a 2D fallback for slow PCs, and live Class Race rooms where the teacher hosts a code and students compete on a leaderboard.",
       },
+      pepyLcSystem: {
+        title: "PEPY Learning Center System",
+        problem:
+          "Teachers at the PEPY Learning Center tracked student attendance and scores by hand in Excel.",
+        solution:
+          "A staff-only Khmer/English system for daily attendance, test scores and attendance reports with charts, with admin and teacher accounts and Excel/PDF export.",
+      },
+      pepyLcWebsite: {
+        title: "PEPY Learning Center Website",
+        problem:
+          "PEPY needed one website to present the whole Learning Center program and its 2026–2027 curriculum.",
+        solution:
+          "A React site that presents the three courses — English Proficiency, ICT and Youth Empowerment — with photos, key numbers and the team.",
+      },
       edufundkh: {
         title: "EduFund KH",
         problem:

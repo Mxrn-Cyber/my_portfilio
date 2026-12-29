@@ -1,4 +1,6 @@
 import typing from "../assets/projects/typing.webp";
+import pepyLcSystem from "../assets/projects/pepy-lc-system.webp";
+import pepyLcWebsite from "../assets/projects/pepy-learning-center.webp";
 import edufundkh from "../assets/projects/edufundkh.webp";
 import Physic from "../assets/projects/Physic.webp";
 import Newcontent from "../assets/projects/meakutes-site.webp";
@@ -24,6 +26,26 @@ export const projectList = [
       fe: ["React 18", "Vite", "Three.js", "React Three Fiber"],
       be: ["Cloudflare Workers", "Durable Objects", "WebSockets"],
       ops: ["Cloudflare"],
+    },
+  },
+  {
+    key: "pepyLcSystem",
+    category: "web",
+    imgPath: pepyLcSystem,
+    demoLink: "https://pepy-lc-system.laothomorn.workers.dev/",
+    stack: {
+      fe: ["React"],
+      ops: ["Cloudflare Workers"],
+    },
+  },
+  {
+    key: "pepyLcWebsite",
+    category: "web",
+    imgPath: pepyLcWebsite,
+    demoLink: "https://pepy-learning-center.laothomorn.workers.dev/",
+    stack: {
+      fe: ["React"],
+      ops: ["Cloudflare Workers"],
     },
   },
   {
